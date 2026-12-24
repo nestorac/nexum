@@ -164,7 +164,7 @@ CHECKBOXES = {
     "juego_de_manos": "checkbox_145cbvb",
     "sigilo": "checkbox_146jfgd",
     "salvacion_constitucion": "checkbox_147opdy",
-    "escudo": "checkbox_148ljtb",
+    "inspiracion_heroica": "checkbox_148ljtb",
     "salvacion_sabiduria": "checkbox_149oans",
     "medicina": "checkbox_150txxa",
     "percepcion": "checkbox_151vxmq",
@@ -196,6 +196,7 @@ CAMPOS_MD = {
     "Bonificador por competencia": "competencia",
     "Clase de armadura": "ca",
     "Escudo": "escudo_texto",
+    "Inspiración heroica": "inspiracion_heroica",
     "Iniciativa": "iniciativa",
     "Velocidad": "velocidad",
     "Percepción pasiva": "percepcion_pasiva",
@@ -206,6 +207,7 @@ CAMPOS_MD = {
     "Dados de golpe gastados": "dg_gastados",
     "Tiradas de salvación": "salvaciones_txt",
     "Habilidades": "habilidades_txt",
+    "Pericia": "pericia_txt",
     "Armaduras": "armaduras_txt",
     "Armas": "armas",
     "Herramientas": "herramientas",
@@ -222,6 +224,15 @@ CAMPOS_MD = {
     "Sintonización 1": "sintonizacion_1",
     "Sintonización 2": "sintonizacion_2",
     "Sintonización 3": "sintonizacion_3",
+    "Espacios de nivel 1": "espacios_1",
+    "Espacios de nivel 1 gastados": "espacios_1_gastados",
+    "Espacios de nivel 3": "espacios_3",
+    "Espacios de nivel 4": "espacios_4",
+    "Espacios de nivel 5": "espacios_5",
+    "Espacios de nivel 6": "espacios_6",
+    "Espacios de nivel 7": "espacios_7",
+    "Espacios de nivel 8": "espacios_8",
+    "Espacios de nivel 9": "espacios_9",
 }
 
 SECCIONES_MD = {
@@ -469,7 +480,9 @@ def parsear_md(ruta_md):
     competencia = entero_mod(datos.get("competencia", "0"))
     salvaciones = {clave_desde_nombre(n) for n in extraer_lista(texto, "Tiradas de salvación")}
     habilidades = {clave_desde_nombre(n) for n in extraer_lista(texto, "Habilidades")}
+    pericias = {clave_desde_nombre(n) for n in extraer_lista(texto, "Pericia")}
     armaduras = {clave_desde_nombre(n) for n in extraer_lista(texto, "Armaduras")}
+    aprendiz = normalizar(datos.get("clase", "")) in {"bardo", "barda"}
     datos["_checks"] = set()
 
     for car in ("fuerza", "destreza", "constitucion", "inteligencia", "sabiduria", "carisma"):
@@ -488,6 +501,10 @@ def parsear_md(ruta_md):
         if hab in habilidades:
             bonus += competencia
             datos["_checks"].add(hab)
+            if hab in pericias:
+                bonus += competencia
+        elif aprendiz:
+            bonus += competencia // 2
         datos[hab] = formatear_mod(bonus)
 
     if "percepcion_pasiva" not in datos and "percepcion" in datos:
@@ -496,8 +513,8 @@ def parsear_md(ruta_md):
         datos["iniciativa"] = datos["destreza_mod"]
 
     datos["_checks"].update(armaduras)
-    if normalizar(datos.get("escudo_texto", "")) in {"si", "sí", "yes"}:
-        datos["_checks"].add("escudo")
+    if normalizar(datos.get("inspiracion_heroica", "")) in {"si", "sí", "yes"}:
+        datos["_checks"].add("inspiracion_heroica")
 
     datos["_ataques"] = extraer_tabla_seccion(texto, "Ataques")
     datos["_conjuros"] = extraer_tabla_seccion(texto, "Conjuros")
