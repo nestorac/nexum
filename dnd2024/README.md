@@ -4,13 +4,13 @@ Este directorio contiene la plantilla PDF rellenable de la hoja de personaje de 
 
 ## Contenido
 
-- `hoja_personaje_dnd2024.pdf` — Plantilla rellenable (**añádela manualmente**).
+- `hoja_personaje_dnd2024.pdf` — Plantilla rellenable de la hoja de personaje.
 - `rellenar.py` — Script que lee un archivo Markdown y rellena el PDF.
 - `Makefile` — Genera los PDF a partir de los Markdown.
 
 ## Uso básico
 
-1. Coloca la plantilla PDF en este directorio con el nombre `hoja_personaje_dnd2024.pdf`.
+1. Comprueba que la plantilla PDF está en este directorio con el nombre `hoja_personaje_dnd2024.pdf`.
 2. Crea fichas en formato Markdown.
 3. Ejecuta:
 
@@ -26,13 +26,13 @@ Usa el estilo **Etiqueta:** valor y tablas para las características.
 
 ## Mapeo de campos del PDF
 
-Los campos del formulario tienen nombres auto-generados. Para verlos:
+Los campos del formulario tienen nombres auto-generados. `MAPEO` en `rellenar.py` ya apunta a los campos de `hoja_personaje_dnd2024.pdf`. Para listarlos:
 
 ```bash
 make listar-campos
 ```
 
-Edita el diccionario `MAPEO` en `rellenar.py` según los campos reales.
+Si cambias de plantilla, actualiza ese diccionario según los campos reales.
 
 ## Dependencias
 
