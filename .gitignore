@@ -5,3 +5,4 @@ tmp/*
 .venv/
 .cache/
 .~lock.*#
+rol/secondary_missions/silk_road/out/
